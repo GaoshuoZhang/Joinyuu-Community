@@ -43,13 +43,19 @@
 
 ## 私有化部署
 
-聚屿支持年度订阅与源码购买。确认交付方案后，在自己的 Linux 服务器上按包内指南验签并解压，在安装目录填写 `.env`，然后使用 Docker Compose 启动。
+在装有 Docker Engine 和 Compose 的 Linux 服务器上，从官方发行页下载 `joinyuu-community-<版本号>.zip`。以能运行 Docker 的普通用户解压，在 `init.env` 填实际网关 HTTPS 地址，再运行以下命令。首次安装可免注册试用 30 天。 [GitHub 发行页](https://github.com/GaoshuoZhang/Joinyuu-Community/releases) · [Gitee 发行页](https://gitee.com/zhanggaoshuo/Joinyuu-Community/releases)
 
 ```bash
-docker compose up -d --wait
+chmod 600 init.env
+docker compose up -d
+docker compose logs -f installer
 ```
 
-社区 API、管理后台和移动 Web 使用同一份签名包部署和更新。微信小程序通过微信平台单独发布。 [查看交付范围](https://www.joinyuu.cn/pricing.html) · [联系项目团队](https://www.joinyuu.cn/contact.html)
+安装服务通过本机 Docker 套接字管理容器，并在启动业务前验证发行签名。后台默认在 `127.0.0.1:7758`，移动 Web 在 `7759`，AI 网关在 `7760`。后台超管账号为 `admin`，初始密码可在 `init.env` 指定，留空自动生成并写入 `instance/config/core.env`。其他设置和维护命令见 ZIP 内的 README。
+
+后台「系统设置 → 站点与功能 → 版本信息」可从两个公开仓检查更新并下载同一份 ZIP 自动验签。试用到期后，在「系统授权」可依次自助续期 15 天、7 天、3 天，之后每次续期 1 天。微信小程序通过微信平台单独发布。 [查看交付范围](https://www.joinyuu.cn/pricing.html) · [联系项目团队](https://www.joinyuu.cn/contact.html)
+
+`init.env` 的 `JOINYUU_DEPLOYMENT_MODE` 默认是 `production`。选择 `demo` 会使用独立的 `joinyuu_demo` 库，首装填充样例并每天北京时间 00:00 重置。完成首装后保留实例配置和登记文件即可。升级沿用原部署模式。
 
 ## 反馈与建议
 
