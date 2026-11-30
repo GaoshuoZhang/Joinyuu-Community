@@ -1,62 +1,170 @@
 <div align="center">
   <a href="https://www.joinyuu.cn/">
-    <img src="https://www.joinyuu.cn/assets/joinyuu-logo.png" width="88" alt="聚屿标志" />
+    <img src="https://www.joinyuu.cn/assets/joinyuu-logo.png" width="84" alt="聚屿 Logo">
   </a>
+
   <h1>聚屿社区 · Joinyuu Community</h1>
-  <p>面向 OPC 社区、创业孵化器、产业园区和共享办公空间的运营管理系统。</p>
+  <p><strong>面向创业社区与空间运营团队的私有化管理系统</strong></p>
+  <p>成员在手机上办理入驻、报名、预约和合作，运营团队在后台集中审核并跟进结果。</p>
+
+  <p>
+    <a href="https://github.com/GaoshuoZhang/Joinyuu-Community/releases/latest"><img alt="GitHub 最新发行版" src="https://img.shields.io/github/v/release/GaoshuoZhang/Joinyuu-Community?style=flat-square&amp;logo=github&amp;label=GitHub&amp;color=2457e7"></a>
+    <a href="https://gitee.com/zhanggaoshuo/Joinyuu-Community/releases"><img alt="Gitee 发行页" src="https://img.shields.io/badge/Gitee-发行-c71d23?style=flat-square&amp;logo=gitee&amp;logoColor=white"></a>
+    <a href="https://www.joinyuu.cn/wiki-deploy.html#delivery"><img alt="Docker Compose 2.35.0 或更新版本" src="https://img.shields.io/badge/Compose-2.35.0%2B-2496ed?style=flat-square&amp;logo=docker&amp;logoColor=white"></a>
+    <a href="https://www.joinyuu.cn/wiki-deploy.html#configure-services"><img alt="首装试用 30 天" src="https://img.shields.io/badge/首装试用-30%20天-147d64?style=flat-square"></a>
+  </p>
+
   <p>
     <strong><a href="https://www.joinyuu.cn/demo.html">体验演示版</a></strong>
     · <a href="https://www.joinyuu.cn/product.html">产品全景</a>
+    · <a href="https://www.joinyuu.cn/wiki.html">使用文档</a>
     · <a href="https://www.joinyuu.cn/pricing.html">价格与交付</a>
   </p>
 </div>
 
-成员用手机申请入驻、预约空间、报名活动和发起合作。运营团队在同一个后台接收申请、管理资源和跟进办理，成员可以随时查看进度。
+本仓提供产品介绍、公开发行附件和实例更新索引。部署请从发行页下载项目 ZIP，应用源码交付按官网方案约定。 [价格与交付](https://www.joinyuu.cn/pricing.html)
+
+[快速体验](#快速体验) · [产品能力](#产品能力) · [自托管安装](#自托管安装) · [升级与回滚](#升级与回滚) · [文档与反馈](#文档与反馈)
 
 ## 快速体验
 
-1. 在**成员端**浏览社区首页，查看活动、空间和合作需求。 [打开移动端演示](https://m.demo.joinyuu.cn/)
-2. 在**管理后台**查看工作台、成员管理、活动报名及空间预约记录。登录方式见官网演示导览。 [查看演示账号与导览](https://www.joinyuu.cn/demo.html)
+| 入口 | 可以体验 |
+| --- | --- |
+| 📱 **成员端** | 浏览社区首页，查看活动、合作需求和空间。参与个人业务时可使用演示账户快捷登录。 [移动 Web 演示](https://m.demo.joinyuu.cn/) · [小程序入口](https://www.joinyuu.cn/demo.html#demo-members) |
+| 🖥️ **管理后台** | 按演示导览预填登录信息，进入只读后台，查看运营工作台、成员、活动报名和空间预约。 [后台体验指引](https://www.joinyuu.cn/demo.html#demo-operators) |
 
 > [!NOTE]
-> 演示环境使用示例数据。体验时请勿填写真实个人资料、企业证件或支付信息。
+> 演示环境使用虚构数据，每天北京时间 00:00 重置。体验时请使用示例资料。
 
-[![聚屿社区演示后台的运营工作台，展示待办、成员概览和近期活动](https://www.joinyuu.cn/assets/product-admin.webp)](https://www.joinyuu.cn/demo.html)
+[![聚屿管理后台工作台，展示审核待办、近期活动和运营趋势](https://www.joinyuu.cn/assets/product-admin-1440.webp)](https://www.joinyuu.cn/demo.html)
 
-## 社区可以怎么用
+## 产品能力
 
-| 你在运营什么 | 可以用聚屿做什么 |
+| 能力 | 成员与运营团队如何配合 |
 | --- | --- |
-| **OPC 社区** | 组织人才和企业名片，发布合作需求，把响应推进到项目和里程碑。 |
-| **创业孵化器与产业园区** | 管理成员和企业入驻、服务包、企业代办与活动。成员在线提交资料并查看进度。 |
-| **共享办公空间** | 管理工位、办公室、租约和账单，按时段开放公共空间预约。 |
+| **成员与企业** | 成员登记人才名片、申请入驻或维护企业资料。后台审核申请、配置服务包，并按角色管理资料的可见范围。 |
+| **需求与项目** | 成员发布或响应合作需求，合作达成后用项目记录跟进进度和交付。 |
+| **活动与内容** | 后台发布活动、公告、资讯和问卷。成员报名、查看电子票、现场签到并提交反馈。 |
+| **空间与租赁** | 运营团队管理工位、办公室、租约及账单。成员查看公共空间的开放时段并提交预约。 |
+| **企业代办与交易** | 运营团队受理企业服务、补件、积分兑换和退款。成员可查看办理进度、订单与账单。 |
+| **社区 AI 网关** | 社区接入模型并配置开户规则后，符合条件的成员可开通 AI 服务、自主管理 API 密钥并查看用量。运营人员在后台管理账户、额度和接入配置。 |
 
-以**企业入驻**为例，运营团队先配置服务内容和费用。申请人选服务包、提交材料，运营人员在线核对资料并审核。免费服务包审核通过后开通，付费服务包在审核通过并确认到账后开通。申请人可以在成员端查看结果。 [了解入驻服务包](https://www.joinyuu.cn/product.html#admission-packages)
+**以企业入驻为例。** 运营人员先设好服务包、材料和费用。申请人选包并提交资料，后台审核材料。免费服务包审核通过后开通，付费服务包在审核通过并确认到账后开通。成员可在客户端查看结果。 [入驻说明](https://www.joinyuu.cn/wiki-admin.html#members)
 
-## 日常运营能力
+聚屿也可用于 OPC 社区的人才合作、孵化基地的企业服务，以及共享办公空间的租赁和预约。 [OPC 社区](https://www.joinyuu.cn/opc-community.html) · [创业孵化器与基地](https://www.joinyuu.cn/incubator.html) · [共享办公](https://www.joinyuu.cn/product.html#coworking)
 
-- **成员与企业**。支持人才登记、企业入驻、合作申请和名片展示，个人与企业可分别配置公开字段。
-- **活动与内容**。支持资讯、公告、报名、候补、电子票、签到和反馈。可发布调查问卷、测评与 AI 访谈。
-- **合作与服务**。支持需求响应、项目跟进、空间预约和企业代办，展示提交、审核与办理记录。
-- **积分与交易**。支持签到、等级权益、兑换、支付、退款及账单查询。社区启用 AI 服务后，成员可申请 AI 账户并自主管理 API Key。
-- **运营配置**。支持配置品牌、移动端首页与业务规则，按角色和数据范围授权，关键操作保留审计记录。
+## 自托管安装
 
-## 私有化部署
+### 1. 准备主机并下载发行包
 
-在装有 Docker Engine 和 Compose 的 Linux 服务器上，从官方发行页下载 `joinyuu-community-<版本号>.zip`。以能运行 Docker 的普通用户解压，在 `init.env` 填实际网关 HTTPS 地址，再运行以下命令。首次安装可免注册试用 30 天。 [GitHub 发行页](https://github.com/GaoshuoZhang/Joinyuu-Community/releases) · [Gitee 发行页](https://gitee.com/zhanggaoshuo/Joinyuu-Community/releases)
+1.9.0 正式镜像适用于 Linux x86-64（`linux/amd64`）主机。请安装本机 Docker Engine 和 Docker Compose v2.35.0 或更新版本。部署用户应具备 Docker 管理权限，主机应能访问发行站和 Docker Hub。准备后台、移动 Web 和 AI 网关域名及 HTTPS 证书。 [主机与域名要求](https://www.joinyuu.cn/wiki-deploy.html#delivery)
 
-```bash
+下载 `joinyuu-community-<版本号>.zip` 发行附件。首装和升级使用同一份 ZIP，两条下载线路的文件内容一致。以下命令以 1.9.0 为例。
+
+| 线路 | 下载 |
+| --- | --- |
+| **GitHub** | [浏览发行页](https://github.com/GaoshuoZhang/Joinyuu-Community/releases) · [下载 1.9.0](https://github.com/GaoshuoZhang/Joinyuu-Community/releases/download/v1.9.0/joinyuu-community-1.9.0.zip) |
+| **Gitee** | [浏览发行页](https://gitee.com/zhanggaoshuo/Joinyuu-Community/releases) · [下载 1.9.0](https://gitee.com/zhanggaoshuo/Joinyuu-Community/releases/download/v1.9.0/joinyuu-community-1.9.0.zip) |
+
+```sh
+uname -m
+docker info
+docker compose version
+sha256sum joinyuu-community-1.9.0.zip
+unzip joinyuu-community-1.9.0.zip -d joinyuu-community-1.9.0
+cd joinyuu-community-1.9.0
 chmod 600 init.env
+```
+
+如需核对下载完整性，用上面的 SHA-256 输出对照发行页或本仓的 [index-shared-image.json](index-shared-image.json)。安装服务会在启动业务前自动核验包内签名。
+
+### 2. 填写首装配置
+
+在解压目录编辑 `init.env`。AI 网关域名使用实际公网 HTTPS 地址，填到域名及可选端口为止。其余选项可按包内注释保留默认值。
+
+| 参数 | 必填与默认值 | 如何填写 |
+| --- | --- | --- |
+| **`JOINYUU_GATEWAY_ORIGIN`** | 必填 | AI 网关的公网 HTTPS 地址，例如 `https://ai.example.com`。让该域名反代到下表的网关端口。 |
+| **`JOINYUU_DEPLOYMENT_MODE`** | `production` | 生产版初始化基础配置，使用 `joinyuu` 库。选择 `demo` 时使用独立 `joinyuu_demo` 库，填充样例并每天北京时间 00:00 重置。 |
+| **`INIT_ADMIN_PASSWORD`** | 自动生成 | 空库首装的后台超管账号为 `admin`。可留空，或自设至少 12 个字符且不超过 72 个 UTF-8 字节的密码。 |
+| **`JOINYUU_POSTGRES_MODE`** | `local` | 使用包内 PostgreSQL。已有数据库选 `external`，提前创建两库和对应角色，填写 `CORE_DATABASE_URL` 与 `GATEWAY_SQL_DSN`。 |
+| **`JOINYUU_INSTANCE_DIR`** | `instance` | 实例配置及更新状态的目录。多实例还须分别配置项目名、容器前缀、宿主端口和专用网段。 |
+
+外部 PostgreSQL 需要从容器网络可访问，角色需要对应库的迁移权限。生产连接启用 TLS。演示网关接入外部库时使用独立的 PostgreSQL 实例和专用空库。 [外部数据库与私有 CA 配置](https://www.joinyuu.cn/wiki-deploy.html#configuration)
+
+### 3. 启动并验收
+
+在**首次解压目录**启动安装服务，并查看安装日志。
+
+```sh
 docker compose up -d
 docker compose logs -f installer
 ```
 
-安装服务通过本机 Docker 套接字管理容器，并在启动业务前验证发行签名。后台默认在 `127.0.0.1:7758`，移动 Web 在 `7759`，AI 网关在 `7760`。后台超管账号为 `admin`，初始密码可在 `init.env` 指定，留空自动生成并写入 `instance/config/core.env`。其他设置和维护命令见 ZIP 内的 README。
+日志提示安装完成后，按 `Ctrl+C` 结束日志跟踪，容器继续运行。用以下命令查看已登记批次和业务容器。
 
-后台「系统设置 → 站点与功能 → 版本信息」可从两个公开仓检查更新并下载同一份 ZIP 自动验签。试用到期后，在「系统授权」可依次自助续期 15 天、7 天、3 天，之后每次续期 1 天。微信小程序通过微信平台单独发布。 [查看交付范围](https://www.joinyuu.cn/pricing.html) · [联系项目团队](https://www.joinyuu.cn/contact.html)
+```sh
+docker compose exec -T installer /usr/local/lib/joinyuu/run-installer maintenance status
+docker ps --filter label=com.docker.compose.project=joinyuu
+```
 
-`init.env` 的 `JOINYUU_DEPLOYMENT_MODE` 默认是 `production`。选择 `demo` 会使用独立的 `joinyuu_demo` 库，首装填充样例并每天北京时间 00:00 重置。完成首装后保留实例配置和登记文件即可。升级沿用原部署模式。
+最后一条使用默认业务项目名。安装服务拉取 Docker Hub 的 `gaoshuonz/joinyuu-community` 镜像，生成实例配置并管理独立的业务 Compose 项目。应用和 AI 网关按同一镜像摘要发布。数据库、两套 Redis、实例配置和应用数据各自持久化。
 
-## 反馈与建议
+| 入口 | 默认同机反代地址 | 验收 |
+| --- | --- | --- |
+| **管理后台** | `127.0.0.1:7758` | 通过 HTTPS 后台以 `admin` 登录。自动生成的初始密码见 `instance/config/core.env`，首次登录后修改密码。 |
+| **移动 Web 与 API** | `127.0.0.1:7759` | 打开首页和业务详情。通过 HTTPS 请求 `/api/health`。 |
+| **AI 网关** | `127.0.0.1:7760` | 通过配置的网关域名请求 `/api/status`。启用 AI 后，再用成员账号验证开户、密钥管理和模型调用。 |
 
-遇到使用问题或有功能建议，可以说明使用端、操作步骤和期望结果。发截图前请隐去个人和企业信息。 [提交反馈](https://github.com/GaoshuoZhang/Joinyuu-Community/issues)
+默认端口绑定在宿主机回环地址。代理运行在容器中时，确认它能访问宿主机端口。小程序的 AppID、合法域名及微信审核发布按小程序流程单独配置。 [HTTPS 反代示例](https://www.joinyuu.cn/wiki-deploy.html#https) · [上线验收](https://www.joinyuu.cn/wiki-deploy.html#acceptance)
+
+> [!IMPORTANT]
+> 首装登记后，升级和回滚读取已登记的实例配置，沿用原部署模式。保留首次解压目录、其中的 `.joinyuu-instance.json`、实例配置、密钥和备份。首装成功后可离线保管 `init.env`。
+
+**空库首装可免注册试用 30 天。** 到期后，在「系统设置 → 站点与功能 → 系统授权」点「自助续期」。续期顺序为 15 天、7 天、3 天，之后可重复续期，每次 1 天。每次续期需等当前期限结束。 [试用与启用业务](https://www.joinyuu.cn/wiki-deploy.html#configure-services)
+
+<details>
+<summary>查看发行包内的文件</summary>
+
+| 文件 | 用途 |
+| --- | --- |
+| `init.env` | 首装填写域名、数据库、端口、初始密码和维护参数。 |
+| `compose.yaml`、`templates/` | 定义安装服务与运行拓扑。镜像摘要随发行批次固定。 |
+| `joinyuu-release.json` | 记录发行批次、直接前置版本和镜像摘要等信息。 |
+| `release.sig`、`release.pub` | 自动验签所需的签名和首装公钥。已有实例使用先前保存的公钥验证。 |
+| `README.md`、`scripts/` | 包内说明与首装、更新、回滚、恢复工具。 |
+
+</details>
+
+## 升级与回滚
+
+### 后台更新（推荐）
+
+1. 登录管理后台，打开「系统设置 → 站点与功能 → 版本信息」。
+2. 按主机连通性选择发行线路。中国大陆线路使用 Gitee，港澳台及海外线路使用 GitHub。点「检查更新」。系统核对下载摘要、发行签名和直接前置版本。
+3. 后台提示可安装时，先准备维护窗口和可恢复的备份，再按页面提示安装并检查版本和已启用的服务。安装和回滚需要配置维护钩子，使用外部 PostgreSQL 时还需要外部数据库备份钩子。 [后台更新](https://www.joinyuu.cn/wiki-update.html#admin) · [钩子配置](https://www.joinyuu.cn/wiki-update.html#hooks)
+
+### 手动更新
+
+1. 下载目标批次的完整 ZIP，放入**已登记实例**的 `packages/` 目录，默认是 `instance/packages/`。
+2. 在首次解压目录执行预检。下例将「目标版本」替换为实际版本号，传给维护工具的路径从实例目录算起。
+
+   ```sh
+   docker compose exec -T installer /usr/local/lib/joinyuu/run-installer \
+     maintenance check packages/joinyuu-community-目标版本.zip
+   ```
+
+3. 根据预检结果，确认直接前置批次、维护钩子与数据库兼容性。备份数据库、两套 Redis、上传文件、实例配置和密钥。停流并排空后，按更新指南执行应用，验收历史数据、登录、上传和已接入的业务渠道。 [手动应用与验收](https://www.joinyuu.cn/wiki-update.html#apply)
+
+更新保留原有实例目录、部署模式和配置。中断后先查看 `maintenance status`，再按指南执行恢复。回滚前核对上一批次能否读取当前数据库，以及如何保全切换后的写入。从 1.8.x 直装迁移至共享镜像时，先在独立实例验证备份恢复和回切。 [恢复与回滚](https://www.joinyuu.cn/wiki-update.html#rollback) · [1.8.x 迁移](https://www.joinyuu.cn/wiki-update.html#legacy)
+
+## 文档与反馈
+
+| 目的 | 文档 |
+| --- | --- |
+| 使用成员端或管理后台 | [成员端手册](https://www.joinyuu.cn/wiki-member.html) · [管理后台手册](https://www.joinyuu.cn/wiki-admin.html) · [常用业务流程](https://www.joinyuu.cn/wiki-workflows.html) |
+| 自行部署和更新 | [安装部署](https://www.joinyuu.cn/wiki-deploy.html) · [更新指南](https://www.joinyuu.cn/wiki-update.html) · [查看版本变更](https://www.joinyuu.cn/wiki-changelog.html) |
+| 排查使用问题 | [常见问题](https://www.joinyuu.cn/wiki-faq.html) · [首装排查](https://www.joinyuu.cn/wiki-deploy.html#troubleshooting) |
+| 咨询部署、定制或源码交付 | [价格与交付](https://www.joinyuu.cn/pricing.html) · [联系聚屿团队](https://www.joinyuu.cn/about.html#contact-team) |
+
+反馈时请附上**聚屿版本、使用端、复现步骤、实际结果与期望结果**。如需附日志或截图，先隐去账号、个人资料、密钥和连接串。 [GitHub Issues](https://github.com/GaoshuoZhang/Joinyuu-Community/issues)
