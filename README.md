@@ -55,11 +55,13 @@
 
 ## 自托管安装
 
+先查看所下载 ZIP 的 `init.env`。1.9.11 等内置网关包包含 `JOINYUU_GATEWAY_ORIGIN`，仍按该包说明配置网关。含 `JOINYUU_GATEWAY_TRUSTED_ORIGINS` 的拆分版可单独安装社区，按需接入独立 AI 网关。适用版本以实际发行包为准。
+
 ### 1. 准备主机并下载发行包
 
-1.9.0 正式镜像适用于 Linux x86-64（`linux/amd64`）主机。请安装本机 Docker Engine 和 Docker Compose v2.35.0 或更新版本。部署用户应具备 Docker 管理权限，主机应能访问发行站和 Docker Hub。准备后台、移动 Web 和 AI 网关域名及 HTTPS 证书。 [主机与域名要求](https://www.joinyuu.cn/wiki-deploy.html#delivery)
+1.9.0 正式镜像适用于 Linux x86-64（`linux/amd64`）主机。请安装本机 Docker Engine 和 Docker Compose v2.35.0 或更新版本。部署用户应具备 Docker 管理权限，主机应能访问发行站和 Docker Hub。准备后台、移动 Web 的域名及 HTTPS 证书。内置网关包或需要 AI 服务的实例还需网关域名和证书。 [主机与域名要求](https://www.joinyuu.cn/wiki-deploy.html#delivery)
 
-下载 `joinyuu-community-<版本号>.zip` 发行附件。首装和升级使用同一份 ZIP，两条下载线路的文件内容一致。以下命令以 1.9.0 为例。
+下载 `joinyuu-community-<版本号>.zip` 发行附件。首装和升级使用同一份 ZIP，两条下载线路的文件内容一致。以下命令以 1.9.0 内置版为例，部署时请替换为实际下载的版本号。
 
 | 线路 | 下载 |
 | --- | --- |
@@ -80,17 +82,19 @@ chmod 600 init.env
 
 ### 2. 填写首装配置
 
-在解压目录编辑 `init.env`。AI 网关域名使用实际公网 HTTPS 地址，填到域名及可选端口为止。其余选项可按包内注释保留默认值。
+在解压目录编辑 `init.env`。地址填写协议、域名和可选端口，不加路径。其余选项可按包内注释保留默认值。
 
 | 参数 | 必填与默认值 | 如何填写 |
 | --- | --- | --- |
-| **`JOINYUU_GATEWAY_ORIGIN`** | 必填 | AI 网关的公网 HTTPS 地址，例如 `https://ai.example.com`。让该域名反代到下表的网关端口。 |
+| **`JOINYUU_PUBLIC_API_ORIGIN`** | 拆分版可选 | 聚屿 API 公网 HTTPS 地址，供接入表单预填。 |
+| **`JOINYUU_GATEWAY_TRUSTED_ORIGINS`** | 拆分版可选 | 仅内网网关需要预先登记完整服务地址，多个地址用逗号分隔。 |
+| **`JOINYUU_GATEWAY_ORIGIN`** | 仅内置版必填 | AI 网关的公网 HTTPS 地址，例如 `https://ai.example.com`。让该域名反代到下表的网关端口。 |
 | **`JOINYUU_DEPLOYMENT_MODE`** | `production` | 生产版初始化基础配置，使用 `joinyuu` 库。选择 `demo` 时使用独立 `joinyuu_demo` 库，填充样例并每天北京时间 00:00 重置。 |
 | **`INIT_ADMIN_PASSWORD`** | 自动生成 | 空库首装的后台超管账号为 `admin`。可留空，或自设至少 12 个字符且不超过 72 个 UTF-8 字节的密码。 |
-| **`JOINYUU_POSTGRES_MODE`** | `local` | 使用包内 PostgreSQL。已有数据库选 `external`，提前创建两库和对应角色，填写 `CORE_DATABASE_URL` 与 `GATEWAY_SQL_DSN`。 |
+| **`JOINYUU_POSTGRES_MODE`** | `local` | 使用包内 PostgreSQL。已有数据库选 `external`，预建社区库和同名角色，填写 `CORE_DATABASE_URL`。内置版还需预建网关库和角色，填写 `GATEWAY_SQL_DSN`。 |
 | **`JOINYUU_INSTANCE_DIR`** | `instance` | 实例配置及更新状态的目录。多实例还须分别配置项目名、容器前缀、宿主端口和专用网段。 |
 
-外部 PostgreSQL 需要从容器网络可访问，角色需要对应库的迁移权限。生产连接启用 TLS。演示网关接入外部库时使用独立的 PostgreSQL 实例和专用空库。 [外部数据库与私有 CA 配置](https://www.joinyuu.cn/wiki-deploy.html#configuration)
+外部 PostgreSQL 需要从容器网络可访问，角色需要对应库的迁移权限。生产连接启用 TLS。内置版演示网关接入外部库时使用独立的 PostgreSQL 实例和专用空库。 [外部数据库与私有 CA 配置](https://www.joinyuu.cn/wiki-deploy.html#configuration)
 
 ### 3. 启动并验收
 
@@ -108,13 +112,14 @@ docker compose exec -T installer /usr/local/lib/joinyuu/run-installer maintenanc
 docker ps --filter label=com.docker.compose.project=joinyuu
 ```
 
-最后一条使用默认业务项目名。安装服务拉取 Docker Hub 的 `gaoshuonz/joinyuu-community` 镜像，生成实例配置并管理独立的业务 Compose 项目。应用和 AI 网关按同一镜像摘要发布。数据库、两套 Redis、实例配置和应用数据各自持久化。
+最后一条使用默认业务项目名。安装服务拉取 Docker Hub 的 `gaoshuonz/joinyuu-community` 镜像，生成实例配置并管理独立的业务 Compose 项目。拆分版运行社区应用、Redis 和可选的本机 PostgreSQL。内置版还包括网关及其专用 Redis。
 
 | 入口 | 默认同机反代地址 | 验收 |
 | --- | --- | --- |
 | **管理后台** | `127.0.0.1:7758` | 通过 HTTPS 后台以 `admin` 登录。自动生成的初始密码见 `instance/config/core.env`，首次登录后修改密码。 |
 | **移动 Web 与 API** | `127.0.0.1:7759` | 打开首页和业务详情。通过 HTTPS 请求 `/api/health`。 |
-| **AI 网关** | `127.0.0.1:7760` | 通过配置的网关域名请求 `/api/status`。启用 AI 后，再用成员账号验证开户、密钥管理和模型调用。 |
+| **独立 AI 网关** | 由网关部署者指定 | 在「AI 网关 → 运维 → AI 网关配置」填写服务地址、网关公网地址、聚屿 API 公网地址与 Root 用户名、PAT 和登录密码，检测后预览并一键初始化。 |
+| **内置版 AI 网关** | `127.0.0.1:7760` | 通过配置的网关域名请求 `/api/status`。启用 AI 后，再用成员账号验证开户、密钥管理和模型调用。 |
 
 默认端口绑定在宿主机回环地址。代理运行在容器中时，确认它能访问宿主机端口。小程序的 AppID、合法域名及微信审核发布按小程序流程单独配置。 [HTTPS 反代示例](https://www.joinyuu.cn/wiki-deploy.html#https) · [上线验收](https://www.joinyuu.cn/wiki-deploy.html#acceptance)
 
@@ -138,6 +143,8 @@ docker ps --filter label=com.docker.compose.project=joinyuu
 
 ## 升级与回滚
 
+从内置版首次切换到拆分版请按目标发行包 README 的「首次从内置网关切换」步骤使用新版安装器手动维护，先按旧版布局备份。旧网关账号和余额不会自动迁移。独立 AI 网关的升级、备份和回滚由网关维护者另行处理。
+
 ### 后台更新（推荐）
 
 1. 登录管理后台，打开「系统设置 → 站点与功能 → 版本信息」。
@@ -154,7 +161,7 @@ docker ps --filter label=com.docker.compose.project=joinyuu
      maintenance check packages/joinyuu-community-目标版本.zip
    ```
 
-3. 根据预检结果，确认直接前置批次、维护钩子与数据库兼容性。备份数据库、两套 Redis、上传文件、实例配置和密钥。停流并排空后，按更新指南执行应用，验收历史数据、登录、上传和已接入的业务渠道。 [手动应用与验收](https://www.joinyuu.cn/wiki-update.html#apply)
+3. 根据预检结果，确认直接前置批次、维护钩子与数据库兼容性。备份当前批次使用的数据库、Redis、上传文件、实例配置和密钥。停流并排空后，按更新指南执行应用，验收历史数据、登录、上传和已接入的业务渠道。 [手动应用与验收](https://www.joinyuu.cn/wiki-update.html#apply)
 
 更新保留原有实例目录、部署模式和配置。中断后先查看 `maintenance status`，再按指南执行恢复。回滚前核对上一批次能否读取当前数据库，以及如何保全切换后的写入。从 1.8.x 直装迁移至共享镜像时，先在独立实例验证备份恢复和回切。 [恢复与回滚](https://www.joinyuu.cn/wiki-update.html#rollback) · [1.8.x 迁移](https://www.joinyuu.cn/wiki-update.html#legacy)
 
